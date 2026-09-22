@@ -33,3 +33,13 @@ This app calls the [OpenWeatherMap](https://openweathermap.org/) API and needs a
    ```
 
 This opens the app in your default browser at http://127.0.0.1:5500. On first load it will ask for location access to show your local weather by default — you can also just search for any city.
+
+## Deploying (Vercel)
+
+`config.js` is gitignored, so Vercel never receives it from git. Instead, the build generates it from an environment variable:
+
+1. In the Vercel project's Settings → Environment Variables, add `OPENWEATHERMAP_API_KEY` with your OpenWeatherMap key.
+2. Vercel picks up `vercel.json`, which runs `npm run build` (this runs `scripts/generate-config.js`, writing `config.js` from that environment variable) before serving the static files.
+3. Redeploy — no further setup needed.
+
+If the deployed app shows "No API key configured," the environment variable is either missing or wasn't set before the last deploy — add/fix it and redeploy.
