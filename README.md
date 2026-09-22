@@ -1,42 +1,35 @@
 # Weather360
 
 ## About App
-This Weather App allows users to check the current weather for a specified city. Users can input a city name and get real-time weather information.
+Weather360 is a rich, responsive weather dashboard. Search any city (or allow location access for an instant local forecast) to see current conditions, an hourly outlook, and a multi-day forecast, with temperature/wind units you can toggle at any time.
+
+## Configuration
+
+This app calls the [OpenWeatherMap](https://openweathermap.org/) API and needs a free API key.
+
+1. Get a free key at https://home.openweathermap.org/api_keys.
+2. Copy `config.example.js` to `config.js`:
+   ```bash
+   cp config.example.js config.js
+   ```
+3. Open `config.js` and paste your key in place of `YOUR_OPENWEATHERMAP_API_KEY`.
+
+`config.js` is gitignored — your key stays local and is never committed.
+
 ## How to Run Locally
 1. **Clone the repository:**
    ```bash
    git clone https://github.com/MohsinFarooq/Weather-App.git
    cd weather-app
-2. **Install the dependencies:** 
-```bash
-npm install
-```
-3. **Start the local development server:** 
-```bash
-npm start
-```
+   ```
+2. **Install the dependencies:**
+   ```bash
+   npm install
+   ```
+3. **Configure your API key** (see above).
+4. **Start the local development server:**
+   ```bash
+   npm start
+   ```
 
-This will open the app in your default web browser at http://127.0.0.1:5500.
-
-
-## How to run E2E Tests
-
-1. **Ensure dependencies are installed:**
-```bash
-npm install
-```
-2. **Run Cypress Tests:**
-
-```bash
-npx cypress open
-```
-You should see the Cypress Test Runner open & there you can run the e2e tests.
-
- 
- 
- **Run Cypress headless:**
-
-Alternatively, you can run cypress in headless mode 
-```bash
-npx cypress run
-```
+This opens the app in your default browser at http://127.0.0.1:5500. On first load it will ask for location access to show your local weather by default — you can also just search for any city.

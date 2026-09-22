@@ -2,9 +2,8 @@
   "name": "weather-app",
   "version": "1.0.0",
   "description": "A web application to track down the weather forecast of any city. ",
-  "main": "main.js",
+  "main": "js/main.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "start": "live-server --port=5500"
   },
   "dependencies": {
@@ -170,7 +169,6 @@
     "yauzl": "^2.10.0"
   },
   "devDependencies": {
-    "cypress": "^13.10.0",
     "live-server": "^1.2.2"
   },
   "repository": {
@@ -186,9 +184,7 @@
     "Progressive",
     "Web",
     "Application",
-    "API",
-    "Cypress",
-    "Testing"
+    "API"
   ],
   "author": "Mohsin Farooq",
   "license": "ISC",
