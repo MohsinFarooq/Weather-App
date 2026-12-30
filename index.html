@@ -2,112 +2,99 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Weather Web Application developed using HTML, CSS & JavaScript & OpenWeather API"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Weatherly360</title>
+    <meta name="description" content="Current weather and a five-day forecast for any city. Drag through the days and watch the wind, rain and light change." />
     <meta name="author" content="Mohsin Farooq" />
-    <meta name="theme-color" content="#e38644" />
+    <meta name="theme-color" content="#0d0f11" />
+    <meta name="color-scheme" content="dark" />
     <meta name="robots" content="index, follow" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-    <link rel="stylesheet" href="./styles/base.css" />
-    <link rel="stylesheet" href="./styles/layout.css" />
-    <link rel="stylesheet" href="./styles/components.css" />
-    <link rel="apple-touch-icon" href="./assets/icon-192.png" />
-    <link rel="icon" href="/assets/favicon.svg" type="image/x-icon" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/icon-192.png" />
     <link rel="manifest" href="manifest.json" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap"
-      rel="stylesheet"
-    />
-    <title>Weather360</title>
+    <link rel="preload" href="assets/fonts/radio-canada-big-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles/app.css" />
   </head>
   <body>
-    <div class="app">
-      <header class="app-header">
-        <div class="app-header__brand">
-          <img src="./assets/favicon.svg" alt="" class="app-header__logo" />
-          <h1>Weather360</h1>
-        </div>
-        <div class="unit-toggle" id="unit-toggle" role="group" aria-label="Temperature unit">
-          <button type="button" class="unit-toggle__btn is-active" data-unit="metric">°C</button>
-          <button type="button" class="unit-toggle__btn" data-unit="imperial">°F</button>
-        </div>
-      </header>
+    <div class="app" id="app" data-view="message">
+      <div class="scene">
+        <canvas class="canvas" id="scene" aria-hidden="true"></canvas>
 
-      <main class="app-main">
-        <section class="search-panel">
-          <form class="search-panel__form" id="search-form">
-            <i class="fa-solid fa-magnifying-glass search-panel__icon" aria-hidden="true"></i>
-            <input
-              type="text"
-              id="location-input"
-              class="search-panel__input"
-              placeholder="Search for a city"
-              autocomplete="off"
-            />
-            <button type="submit" class="search-panel__submit" aria-label="Search">
-              <i class="fa-solid fa-magnifying-glass"></i>
+        <header class="top" data-quiet>
+          <h1 class="brand"><img src="assets/favicon.svg" alt="" width="30" height="30" />Weatherly360</h1>
+
+          <form class="search" id="search-form" role="search" autocomplete="off" novalidate>
+            <button type="submit" class="search__submit" aria-label="Search">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.3 15.3 20 20" /></svg>
             </button>
+            <input type="text" id="location-input" aria-label="City" placeholder="Search for a city" enterkeyhint="search" autocapitalize="words" spellcheck="false" maxlength="120" />
+            <div class="search__menu" id="search-menu" hidden></div>
           </form>
-          <button type="button" class="search-panel__geo-btn" id="geo-button">
-            <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i>
-            <span>Use my location</span>
-          </button>
-          <div class="recent-searches" id="recent-searches" data-testid="recent-searches" hidden></div>
-        </section>
 
-        <section class="status-banner" id="status-banner" data-testid="status-banner"></section>
-
-        <section class="weather-view" id="weather-view" data-testid="weather-view" hidden>
-          <div class="weather-view__primary">
-            <article class="hero" id="hero" data-testid="hero"></article>
-            <div class="detail-tiles" id="detail-tiles" data-testid="detail-tiles"></div>
+          <div class="units" id="unit-toggle" role="group" aria-label="Units">
+            <button type="button" data-unit="metric" aria-label="Celsius, kilometres per hour">°C</button>
+            <button type="button" data-unit="imperial" aria-label="Fahrenheit, miles per hour">°F</button>
           </div>
-          <div class="weather-view__secondary">
-            <section class="hourly-strip" data-testid="hourly-strip">
-              <h2 class="section-title">Hourly Forecast</h2>
-              <div class="hourly-strip__scroller" id="hourly-strip"></div>
-            </section>
-            <section class="daily-forecast" data-testid="daily-forecast">
-              <h2 class="section-title">Daily Forecast</h2>
-              <div class="daily-forecast__grid" id="daily-forecast"></div>
-            </section>
-          </div>
-        </section>
-      </main>
+        </header>
 
-      <footer class="app-footer">
+        <main class="stage">
+          <div class="notice" id="notice" hidden></div>
+
+          <section class="message" id="message" data-quiet></section>
+
+          <section class="reading" aria-label="Weather" data-quiet>
+            <h2 class="place"><span id="place"></span> <small id="country"></small></h2>
+            <div class="when"><span id="when"></span><button type="button" class="button" id="back-to-now" hidden>Back to now</button></div>
+            <p class="temperature" id="temperature"></p>
+            <p class="condition"><span id="description"></span><span id="feels-like"></span></p>
+            <p class="range"><span>High <b id="high"></b></span><span>Low <b id="low"></b></span></p>
+            <button type="button" class="next" id="next-change"></button>
+          </section>
+
+          <div class="sky" id="sky" aria-hidden="true"></div>
+        </main>
+      </div>
+
+      <section class="forecast" aria-label="Forecast">
+        <dl class="details">
+          <div><dt>Wind</dt><dd><svg class="icon vane" id="wind-vane" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4.5M6.5 10 12 4.5l5.5 5.5" /></svg><span id="wind"></span></dd></div>
+          <div><dt id="pop-label">Chance of rain</dt><dd id="pop"></dd></div>
+          <div><dt>Humidity</dt><dd id="humidity"></dd></div>
+          <div><dt>Pressure</dt><dd id="pressure"></dd></div>
+          <div><dt>Sunrise</dt><dd id="sunrise"></dd></div>
+          <div><dt>Sunset</dt><dd id="sunset"></dd></div>
+        </dl>
+
+        <div class="timeline" id="timeline">
+          <div class="days" id="days" role="group" aria-label="Jump to a day"></div>
+          <div class="chart" id="chart" role="slider" tabindex="0" aria-label="Time in the forecast">
+            <svg class="chart__svg" id="chart-svg" aria-hidden="true"></svg>
+            <div class="playhead" id="playhead" aria-hidden="true">
+              <span class="playhead__tag" id="playhead-tag"></span>
+              <span class="playhead__dot" id="playhead-dot"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="foot">
         <p>Weather data provided by <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeatherMap</a></p>
+        <p id="sample-note" hidden>Preview with sample weather, not real conditions</p>
       </footer>
+
+      <div class="error" id="error" role="alert" hidden></div>
+
+      <p class="visually-hidden" id="live" role="status"></p>
     </div>
 
-    <script src="./config.js"></script>
-    <script type="module" src="./js/main.js"></script>
-
+    <script src="config.js"></script>
+    <script type="module" src="js/main.js"></script>
     <script>
       if ("serviceWorker" in navigator) {
-        window.addEventListener("load", function () {
-          navigator.serviceWorker
-            .register("/service-worker.js")
-            .then(function (registration) {
-              console.log(
-                "Service Worker registered with scope:",
-                registration.scope
-              );
-            })
-            .catch(function (error) {
-              console.log("Service Worker registration failed:", error);
-            });
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("service-worker.js").catch((error) => {
+            console.warn("Offline support is unavailable:", error);
+          });
         });
       }
     </script>

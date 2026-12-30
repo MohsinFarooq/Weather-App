@@ -5,6 +5,7 @@
   "main": "js/main.js",
   "scripts": {
     "start": "live-server --port=5500",
+    "demo": "node scripts/demo-server.js",
     "build": "node scripts/generate-config.js"
   },
   "devDependencies": {

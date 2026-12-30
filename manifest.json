@@ -1,23 +1,35 @@
 {
-  "name": "Weather360",
-  "short_name": "Weather360",
-  "description": "Weather 360 lets you check the weather of any city around the world by utilizing the OpenWeatherMap API.",
+  "name": "Weatherly360",
+  "short_name": "Weatherly360",
+  "description": "Current weather and a five-day forecast for any city.",
   "icons": [
     {
       "src": "assets/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "assets/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#fb7413",
-  "theme_color": "#e38644"
+  "background_color": "#0d0f11",
+  "theme_color": "#0d0f11"
 }

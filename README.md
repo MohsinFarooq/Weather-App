@@ -1,7 +1,20 @@
-# Weather360
+# Weatherly360
 
 ## About App
-Weather360 is a rich, responsive weather dashboard. Search any city (or allow location access for an instant local forecast) to see current conditions, an hourly outlook, and a multi-day forecast, with temperature/wind units you can toggle at any time.
+Weatherly360 shows the current weather and a five-day forecast for any city. Search for a place, or allow location access for your local forecast.
+
+- **Drag the timeline** (or the sun) to move through the next five days. The readings, sky and wind all follow.
+- **The sky is drawn live from the forecast** (WebGL, no libraries): cloud cover, wind, rain, snow, fog, lightning, and the sun or moon where it really is. Your cursor parts clouds, shelters rain and gathers drops on the glass; click a storm for lightning.
+- **°C / °F** switches temperature and wind speed together.
+- **Works offline**: the app opens without a connection and shows the last forecast saved for your five most recent places.
+
+## Preview Without an API Key
+
+```bash
+npm run demo
+```
+
+This serves the app at http://127.0.0.1:5501 with made-up weather. Try London, Dubai, Oslo, Mumbai, Wellington, San Francisco or Tromso, or search for `slow`, `offline`, `busy`, `badkey` or `broken` to see those states. It needs no `npm install`.
 
 ## Configuration
 
@@ -20,7 +33,7 @@ This app calls the [OpenWeatherMap](https://openweathermap.org/) API and needs a
 1. **Clone the repository:**
    ```bash
    git clone https://github.com/MohsinFarooq/Weather-App.git
-   cd weather-app
+   cd Weather-App
    ```
 2. **Install the dependencies:**
    ```bash
@@ -32,7 +45,7 @@ This app calls the [OpenWeatherMap](https://openweathermap.org/) API and needs a
    npm start
    ```
 
-This opens the app in your default browser at http://127.0.0.1:5500. On first load it will ask for location access to show your local weather by default — you can also just search for any city.
+This opens the app in your default browser at http://127.0.0.1:5500. On your first visit it asks for location access to show your local weather. After that it opens on your last place unless location is already allowed.
 
 ## Deploying (Vercel)
 
@@ -42,4 +55,4 @@ This opens the app in your default browser at http://127.0.0.1:5500. On first lo
 2. Vercel picks up `vercel.json`, which runs `npm run build` (this runs `scripts/generate-config.js`, writing `config.js` from that environment variable) before serving the static files.
 3. Redeploy — no further setup needed.
 
-If the deployed app shows "No API key configured," the environment variable is either missing or wasn't set before the last deploy — add/fix it and redeploy.
+If the deployed app shows "No API key yet," the environment variable is either missing or wasn't set before the last deploy — add/fix it and redeploy.

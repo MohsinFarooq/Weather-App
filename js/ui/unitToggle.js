@@ -1,17 +1,19 @@
+import { byId } from "./dom.js";
+
 export function initUnitToggle(currentUnit, onChange) {
-  const buttons = document.querySelectorAll("#unit-toggle .unit-toggle__btn");
+  const root = byId("unit-toggle");
+  const buttons = [...root.querySelectorAll("button")];
 
   function setActive(unit) {
-    buttons.forEach((btn) => btn.classList.toggle("is-active", btn.dataset.unit === unit));
+    root.dataset.unit = unit;
+    buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.unit === unit)));
   }
 
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const unit = btn.dataset.unit;
-      setActive(unit);
-      onChange(unit);
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      setActive(button.dataset.unit);
+      onChange(button.dataset.unit);
     });
   });
-
   setActive(currentUnit);
 }

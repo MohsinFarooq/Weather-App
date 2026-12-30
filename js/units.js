@@ -1,57 +1,47 @@
+import { startOfLocalDay, DAY } from "./forecastAggregator.js";
+
 export const UNITS = { METRIC: "metric", IMPERIAL: "imperial" };
 
-export function celsiusToFahrenheit(tempC) {
-  return (tempC * 9) / 5 + 32;
-}
+const POINTS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
 
-export function msToKmh(speedMs) {
-  return speedMs * 3.6;
-}
-
-export function msToMph(speedMs) {
-  return speedMs * 2.23694;
+export function temperatureValue(tempC, unit) {
+  // `+ 0` turns -0 into 0, so a hair below freezing doesn't read "-0°".
+  return Math.round(unit === UNITS.IMPERIAL ? (tempC * 9) / 5 + 32 : tempC) + 0;
 }
 
 export function formatTemperature(tempC, unit) {
-  const value = unit === UNITS.IMPERIAL ? celsiusToFahrenheit(tempC) : tempC;
-  const suffix = unit === UNITS.IMPERIAL ? "F" : "C";
-  return `${Math.round(value)}°${suffix}`;
+  return `${temperatureValue(tempC, unit)}°`.replace("-", "\u2212");
 }
 
-export function formatWindSpeed(speedMs, unit) {
-  const value = unit === UNITS.IMPERIAL ? msToMph(speedMs) : msToKmh(speedMs);
-  const suffix = unit === UNITS.IMPERIAL ? "mph" : "km/h";
-  return `${Math.round(value)} ${suffix}`;
+export function formatWind(speedMs, deg, unit) {
+  const imperial = unit === UNITS.IMPERIAL;
+  const speed = Math.round(speedMs * (imperial ? 2.23694 : 3.6));
+  if (speed === 0) return "Calm";
+  return `${speed} ${imperial ? "mph" : "km/h"} ${POINTS[Math.round(deg / 22.5) % 16]}`;
 }
 
-export function formatHourLabel(dtSeconds, tzOffsetSec) {
-  const date = new Date((dtSeconds + tzOffsetSec) * 1000);
-  const hour = date.getUTCHours();
-  const suffix = hour >= 12 ? "PM" : "AM";
-  const displayHour = hour % 12 === 0 ? 12 : hour % 12;
-  return `${displayHour} ${suffix}`;
+const inZone = (dt, tz, options) =>
+  new Date((dt + tz) * 1000).toLocaleString("en-US", { timeZone: "UTC", ...options });
+
+export const formatHour = (dt, tz) => inZone(Math.round(dt / 3600) * 3600, tz, { hour: "numeric" });
+export const formatTime = (dt, tz) => inZone(dt, tz, { hour: "numeric", minute: "2-digit" });
+export const formatWeekday = (dt, tz, style = "short") => inZone(dt, tz, { weekday: style });
+
+/** "Today", "Tomorrow" or a weekday, relative to `reference` in the place's own time zone. */
+export function formatDay(dt, tz, reference, style = "short") {
+  const days = Math.round((startOfLocalDay(dt, tz) - startOfLocalDay(reference, tz)) / DAY);
+  if (days === 0) return "Today";
+  if (days === 1 && style === "long") return "Tomorrow";
+  return formatWeekday(dt, tz, style);
 }
 
-export function formatTimeLabel(dtSeconds, tzOffsetSec) {
-  const date = new Date((dtSeconds + tzOffsetSec) * 1000);
-  const hour = date.getUTCHours();
-  const minute = date.getUTCMinutes();
-  const suffix = hour >= 12 ? "PM" : "AM";
-  const displayHour = hour % 12 === 0 ? 12 : hour % 12;
-  return `${displayHour}:${String(minute).padStart(2, "0")} ${suffix}`;
-}
-
-export function formatDayLabel(dateKey, dtSeconds, tzOffsetSec) {
-  const nowLocal = new Date((Math.floor(Date.now() / 1000) + tzOffsetSec) * 1000);
-  const todayKey = `${nowLocal.getUTCFullYear()}-${nowLocal.getUTCMonth()}-${nowLocal.getUTCDate()}`;
-
-  const tomorrowLocal = new Date(nowLocal);
-  tomorrowLocal.setUTCDate(tomorrowLocal.getUTCDate() + 1);
-  const tomorrowKey = `${tomorrowLocal.getUTCFullYear()}-${tomorrowLocal.getUTCMonth()}-${tomorrowLocal.getUTCDate()}`;
-
-  if (dateKey === todayKey) return "Today";
-  if (dateKey === tomorrowKey) return "Tomorrow";
-
-  const date = new Date((dtSeconds + tzOffsetSec) * 1000);
-  return date.toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
+let regions;
+export function countryName(code) {
+  if (!code) return "";
+  try {
+    regions ||= new Intl.DisplayNames(["en"], { type: "region" });
+    return regions.of(code) || code;
+  } catch {
+    return code;
+  }
 }
